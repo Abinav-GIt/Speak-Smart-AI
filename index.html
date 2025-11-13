@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SpeakSmart AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header>
+      <h1>SpeakSmart <span>AI</span></h1>
+      <p class="subtitle">Tasks • Instant scoring • Reports</p>
+    </header>
+
+    <!-- Patient Registration + Task Selection -->
+    <section class="card">
+      <div class="row">
+        <div class="col">
+          <label>Patient Name</label>
+          <input id="pname" placeholder="Patient name">
+        </div>
+        <div class="col">
+          <label>Age</label>
+          <input id="page" type="number" placeholder="8">
+        </div>
+          <div class="col"><label>Gender</label>
+    <select id="pgender">
+      <option value="">Select</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+        <div class="col">
+          <label>Language</label>
+          <input id="plang" placeholder="English">
+        </div>
+        <div class="col">
+          <label>&nbsp;</label>
+          <button id="regBtn">Register</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div class="col">
+          <label>Choose Level</label>
+          <select id="levelSelect"></select>
+        </div>
+        <div class="col">
+          <label>Choose Task</label>
+          <select id="taskSelect"></select>
+        </div>
+      </div>
+
+      <div class="prompt">
+        <span id="promptText">—</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="startBtn">Start</button>
+        <button id="stopBtn" disabled>Stop & Score</button>
+        <span id="status">Ready</span>
+      </div>
+
+      <!-- Audio Playback -->
+      <audio id="player" controls></audio>
+
+      <!-- Scores -->
+      <div class="score-grid">
+        <div class="kpi">
+          <div class="kpi-label">Overall</div>
+          <div id="scoreOverall" class="kpi-value">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pronunciation</div>
+          <div id="scorePron" class="kpi-value">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Fluency</div>
+          <div id="scoreFlu" class="kpi-value">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prosody</div>
+          <div id="scorePro" class="kpi-value">—</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progressbar">
+        <div id="bar" class="bar" style="width:0%"></div>
+      </div>
+
+      
+       <!-- Advice -->
+      <div class="advice" id="adviceBox">Tips will appear here</div>
+
+      <!-- Report -->
+      <div style="margin-top:12px">
+        <button id="downloadReport" disabled>Download Progress Report (PDF)</button>
+      </div>
+    </section>
+    <break></break>
+    <div id="chatbot-toggle">🤖</div>
+  <!-- Chatbot Window -->
+  <div id="chatbot-window">
+    <div id="chatbot-messages"></div>
+    <div class="input-area">
+      <input id="chatbot-input" type="text" placeholder="Type your message..." />
+      <button id="chatbot-send">Send</button>
+    </div>
+  </div> <break></break>
+    <!-- Progress Chart -->
+    <div class="progress-chart">
+      <h3>Progress Trend</h3>
+      <canvas id="trend" width="400" height="200"></canvas>
+    </div><break></break>
+
+<button id="exportExcel">Download Excel</button>
+
+  <!-- Footer -->
+    <footer>
+      <small>Prototype – educational use only.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
