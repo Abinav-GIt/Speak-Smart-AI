@@ -1,5 +1,5 @@
 
-# SpeakSmart AI Coach – Full Prototype (with DB & PDF reports)
+# SpeakSmart AI Coach 
 
 This prototype includes:
 - Flask backend with SQLite storage for patients & sessions.
